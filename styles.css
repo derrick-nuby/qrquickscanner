@@ -1,0 +1,166 @@
+:root {
+  --qqs-bg: rgba(15, 17, 20, 0.48);
+  --qqs-border: #2fbf9f;
+  --qqs-hint-bg: #14171b;
+  --qqs-hint-text: #eef2f6;
+  --qqs-toast-bg: #151920;
+  --qqs-toast-text: #ecf2f8;
+  --qqs-success: #2fbf9f;
+  --qqs-error: #ff6b6b;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --qqs-bg: rgba(15, 23, 32, 0.24);
+    --qqs-border: #187f6b;
+    --qqs-hint-bg: #f8fafc;
+    --qqs-hint-text: #17202a;
+    --qqs-toast-bg: #f8fafc;
+    --qqs-toast-text: #111822;
+    --qqs-success: #187f6b;
+    --qqs-error: #d64545;
+  }
+}
+
+#qqs-overlay-root {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  background: var(--qqs-bg);
+  cursor: crosshair;
+  user-select: none;
+}
+
+#qqs-overlay-root .qqs-hint {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--qqs-hint-bg);
+  color: var(--qqs-hint-text);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font: 500 12px/1.25 "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  border: 1px solid color-mix(in srgb, var(--qqs-hint-text) 14%, transparent);
+  letter-spacing: 0.01em;
+}
+
+#qqs-overlay-root .qqs-rect {
+  position: absolute;
+  border: 2px solid var(--qqs-border);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--qqs-border) 13%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--qqs-border) 40%, transparent);
+}
+
+.qqs-toast {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2147483647;
+  max-width: min(62ch, calc(100vw - 28px));
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: var(--qqs-toast-bg);
+  color: var(--qqs-toast-text);
+  font: 500 12px/1.3 "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 160ms ease, transform 160ms ease;
+  word-break: break-word;
+  cursor: pointer;
+  user-select: text;
+}
+
+.qqs-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.qqs-toast.is-success {
+  border-color: color-mix(in srgb, var(--qqs-success) 68%, transparent);
+}
+
+.qqs-toast.is-error {
+  border-color: color-mix(in srgb, var(--qqs-error) 62%, transparent);
+}
+
+.qqs-toast.is-copied {
+  border-color: color-mix(in srgb, var(--qqs-success) 70%, transparent);
+}
+
+.qqs-result {
+  position: fixed;
+  right: 14px;
+  top: 14px;
+  z-index: 2147483647;
+  width: min(560px, calc(100vw - 28px));
+  background: var(--qqs-toast-bg);
+  color: var(--qqs-toast-text);
+  border: 1px solid color-mix(in srgb, var(--qqs-hint-text) 18%, transparent);
+  border-radius: 6px;
+  padding: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  font: 500 12px/1.35 "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.qqs-result-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.qqs-result-status {
+  margin-bottom: 8px;
+  color: var(--qqs-toast-text);
+}
+
+.qqs-result-status.is-success {
+  color: var(--qqs-success);
+}
+
+.qqs-result-status.is-warn {
+  color: var(--qqs-error);
+}
+
+.qqs-result-text {
+  margin: 0 0 8px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--qqs-hint-text) 18%, transparent);
+  background: color-mix(in srgb, var(--qqs-toast-bg) 78%, black 22%);
+  color: var(--qqs-toast-text);
+  font: 500 12px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 180px;
+  overflow: auto;
+  cursor: copy;
+  user-select: text;
+}
+
+.qqs-result-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.qqs-btn {
+  appearance: none;
+  border: 1px solid color-mix(in srgb, var(--qqs-success) 60%, transparent);
+  background: color-mix(in srgb, var(--qqs-success) 22%, transparent);
+  color: var(--qqs-toast-text);
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font: 600 12px/1 "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.qqs-btn-ghost {
+  border-color: color-mix(in srgb, var(--qqs-hint-text) 25%, transparent);
+  background: transparent;
+}
+
+.qqs-btn-link {
+  border-color: color-mix(in srgb, var(--qqs-border) 65%, transparent);
+  background: color-mix(in srgb, var(--qqs-border) 26%, transparent);
+}
